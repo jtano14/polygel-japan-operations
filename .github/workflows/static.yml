@@ -30,10 +30,17 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Verify frontend entrypoint
+        run: test -s frontend/index.html
+
       - name: Upload frontend
         uses: actions/upload-pages-artifact@v3
         with:
           path: './frontend'
+
+      # Allow GitHub's artifact index to register the upload before deployment.
+      - name: Allow artifact indexing
+        run: sleep 10
 
       - name: Deploy to GitHub Pages
         id: deployment
